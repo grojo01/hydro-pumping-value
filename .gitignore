@@ -1,0 +1,15 @@
+# SLURM job logs (jobs/<name>_<id>.out/.err)
+jobs/*.out
+jobs/*.err
+
+# Network files and other large outputs; results/ keeps only small CSV/figures
+*.nc
+*.h5
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.DS_Store
