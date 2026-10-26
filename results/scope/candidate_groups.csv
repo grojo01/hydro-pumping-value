@@ -1,4 +1,4 @@
-pumping,control,P pumping (GW),E_plant pumping (TWh),E_country pumping (TWh),plants >=100 MW,OSM buses in group
+pumping,control,reservoir P in pumping countries (GW),reservoir E_plant in pumping countries (TWh),reservoir E_country in pumping countries (TWh),reservoir plants >=100 MW in pumping countries,OSM buses in group
 "BA, HR",RS,3.06,0.28,5.3,12,116
 "RS, HR",BA,2.92,6.17,2.8,7,116
 "BA, RS",HR,3.16,6.21,2.5,11,116
