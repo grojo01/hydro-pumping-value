@@ -1,0 +1,26 @@
+# ops-x5000: fixed total capacity, re-dispatch over the full year.
+# *-rh: re-dispatch in slices of `horizon` snapshots (default 365, about 45
+# days at 3 h); stores and StorageUnits start empty in each run alike, so
+# ops-ref-rh and ops-x0-rh must have equal objectives.
+
+ops-x5000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
+
+ops-x5000-rh:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
+  solving:
+    operations:
+      rolling_horizon: true
+
+ops-ref-rh:
+  hydro_pumping:
+    enable: false
+  solving:
+    operations:
+      rolling_horizon: true
+
+ops-x0-rh:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 0}
+  solving:
+    operations:
+      rolling_horizon: true

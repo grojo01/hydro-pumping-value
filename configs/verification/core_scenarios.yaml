@@ -1,0 +1,40 @@
+# hp-ref: upstream StorageUnit. hp-x*: store-link topology in CH and AT with
+# fixed total pumping capacity in MW (value curve; turbines in CH and AT sum
+# to about 15.9 GW). hp-endo-*: endogenous capacity at test costs in
+# EUR/MW/a (not cost assumptions), two values for a chance of an interior
+# point. *-noise: equivalence pair with the default noisy costs.
+
+hp-ref:
+  hydro_pumping:
+    enable: false
+
+hp-x0:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 0}
+
+hp-x2000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 2000}
+
+hp-x5000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
+
+hp-x10000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 10000}
+
+hp-endo-5k:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: null, capital_cost: 5000}
+
+hp-endo-20k:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: null, capital_cost: 20000}
+
+hp-ref-noise:
+  hydro_pumping:
+    enable: false
+  solving:
+    options:
+      noisy_costs: true
+
+hp-x0-noise:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 0}
+  solving:
+    options:
+      noisy_costs: true

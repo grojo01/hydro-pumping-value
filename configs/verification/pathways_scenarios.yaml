@@ -1,0 +1,12 @@
+# x5000: total pumping capacity fixed at 5000 MW in every horizon; pumps
+# from earlier horizons count against it. endo-5k: endogenous capacity at a
+# test cost of 5000 EUR/MW/a (not a cost assumption).
+
+my-x5000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
+
+my-endo-5k:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: null, capital_cost: 5000}
+
+pf-x5000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
