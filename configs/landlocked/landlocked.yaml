@@ -1,0 +1,36 @@
+# Test for grojo01/pypsa-eur#9: do landlocked countries alone run in
+# PyPSA-Eur without `hydro_pumping`? Same network and solver settings as
+# configs/verification/base.yaml, offshore technologies disabled as
+# PyPSA/pypsa-eur#383 requires, feature off (its default).
+
+run:
+  name: landlocked
+  disable_progressbar: true
+
+countries: [AT, CH, CZ]
+
+sector:
+  enabled: false
+
+clustering:
+  focus_weights:
+    AT: 0.4
+    CH: 0.4
+  cluster_network:
+    n_clusters: 12
+  temporal:
+    averaging: 3h
+
+electricity:
+  transmission_limit: v1.0
+  renewable_carriers: [solar, solar-hsat, onwind, hydro]  # no offwind: no coast
+
+solving:
+  options:
+    noisy_costs: false
+  solver:
+    name: gurobi
+    options: gurobi-default
+  solver_options:
+    gurobi-default:
+      threads: 16      # = --cpus-per-task in jobs/landlocked.sh
