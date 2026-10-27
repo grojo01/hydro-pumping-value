@@ -29,8 +29,8 @@ solving:
   options:
     noisy_costs: false
   solver:
-    name: gurobi
-    options: gurobi-default
+    name: highs        # the test only needs an optimal solve, no shadow prices
+    options: highs-default
   solver_options:
-    gurobi-default:
+    highs-default:
       threads: 16      # = --cpus-per-task in jobs/landlocked.sh
