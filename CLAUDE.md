@@ -15,6 +15,10 @@ grojo01/hydro-pumping-value.
 - Before any `gh` command that writes, check that it targets
   grojo01/hydro-pumping-value (or grojo01/pypsa-eur for feature issues). Never write
   to PyPSA/pypsa-eur.
+- Issues, comments and PRs on GitHub only carry what matters for the
+  development: findings on code, data, configs and results. Problems of
+  the local environment (solver licences, cluster, accounts, credentials)
+  are clarified with me in the session and never posted.
 - Work on one issue at a time; read it with comments first. Commits end
   with `Refs #<issue>`, then `Co-Authored-By:`; commit style as in the fork's
   CLAUDE.md (local, `/workdir/bt713593/pypsa-eur/CLAUDE.md`, section Commits).
