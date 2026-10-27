@@ -28,6 +28,7 @@ clustering:
 
 electricity:
   transmission_limit: v1.0
+  renewable_carriers: [solar, solar-hsat, onwind, hydro]  # no offwind: AT, CH and CZ have no coast (PyPSA/pypsa-eur#383)
 
 solving:
   options:
