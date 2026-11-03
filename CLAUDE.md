@@ -19,6 +19,14 @@ grojo01/hydro-pumping-value.
   development: findings on code, data, configs and results. Problems of
   the local environment (solver licences, cluster, accounts, credentials)
   are clarified with me in the session and never posted.
+- AI content is marked, following PyPSA-Eur `doc/contributing.md` (AI-based
+  Contributions): issue and PR descriptions stay short and human, and I
+  review them before posting; longer generated parts (tables, derivations,
+  logs) go into a collapsed
+  `<details><summary>AI-generated details (<model>)</summary>` block, never mixed
+  with the human text. Comments posted by Claude end with a footer naming
+  the model in use, e.g. `*Drafted with Claude Code (Claude Opus 5.5).*`;
+  the `<details>` summary names it too.
 - Work on one issue at a time; read it with comments first. Commits end
   with `Refs #<issue>`, then `Co-Authored-By:`; commit style as in the fork's
   CLAUDE.md (local, `/workdir/bt713593/pypsa-eur/CLAUDE.md`, section Commits).
