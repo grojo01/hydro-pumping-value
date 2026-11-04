@@ -1,5 +1,5 @@
 """
-Extent of grojo01/pypsa-eur#12: rolling-horizon re-dispatch of the overnight
+Extent of grojo01/pypsa-eur#12: rolling-horizon operation-solve of the overnight
 network of one run (configs/rolling-horizon/<run>.yaml on the upstream test
 config). Usage, from the PyPSA-Eur checkout that produced the run:
 

@@ -1,6 +1,6 @@
 # grojo01/pypsa-eur#12 on upstream PyPSA-Eur: the test config
 # config/test/config.electricity.yaml over the full year 2013 (365 snapshots
-# at 24 h) with the default cutout, then rolling-horizon re-dispatch. Use with
+# at 24 h) with the default cutout, then rolling-horizon operation-solve. Use with
 # that file:
 #   --configfile config/test/config.electricity.yaml <this file>
 run:

@@ -13,7 +13,7 @@
 # config/test/config.rolling-horizon.yaml in the fork), and over one year
 # with CO2 limit 0 and above 0 (configs/rolling-horizon/). Environment of
 # the submodule (same pixi.lock).
-# Overnight solve and rolling-horizon re-dispatch, then the diagnostic
+# Overnight solve and rolling-horizon operation-solve, then the diagnostic
 # slice solves.
 cd /workdir/bt713593/pypsa-eur-rolling-horizon
 PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur/pixi.toml"
