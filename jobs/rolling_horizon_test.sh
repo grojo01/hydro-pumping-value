@@ -9,8 +9,10 @@
 
 # grojo01/pypsa-eur#12 on upstream PyPSA-Eur (worktree of the fix branch at
 # upstream master): the test config config/test/config.electricity.yaml over
-# one week (done in job 850934), and over one year with CO2 limit 0 and above 0
-# (configs/rolling-horizon/). Environment of the submodule (same pixi.lock).
+# one week (job 850934 with week.yaml, now replaced by
+# config/test/config.rolling-horizon.yaml in the fork), and over one year
+# with CO2 limit 0 and above 0 (configs/rolling-horizon/). Environment of
+# the submodule (same pixi.lock).
 # Overnight solve and rolling-horizon re-dispatch, then the diagnostic
 # slice solves.
 cd /workdir/bt713593/pypsa-eur-rolling-horizon
