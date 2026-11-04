@@ -1,0 +1,5 @@
+# Verification operation-solves of #1 in a worktree outside the submodule:
+# absolute path to the scenarios (operations.yaml uses ../../configs/...).
+run:
+  scenarios:
+    file: /workdir/bt713593/hydro-pumping-value/configs/verification/operations_scenarios.yaml
