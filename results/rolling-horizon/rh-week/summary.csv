@@ -1,0 +1,14 @@
+,value
+co2_limit_t,1917808.2191780822
+co2_overnight_t,122888.14670666622
+co2_sum_chained-pf_t,122887.26739857689
+co2_sum_isolated-empty_t,122884.93029357251
+co2_sum_isolated-pf_t,122887.43481813748
+co2_sum_replica_t,122882.65856524845
+co2_sum_shed-empty_t,122888.00967011778
+co2_sum_shed-pf_t,122887.80528162378
+co2_sum_workflow_t,122886.05560183147
+co2_sum_year-empty_t,122888.21578812785
+co2_sum_year-shed_t,122888.27907572148
+workflow_n_objective,7108196.195892586
+failed_slices_workflow,0.0

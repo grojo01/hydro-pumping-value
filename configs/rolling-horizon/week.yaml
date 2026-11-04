@@ -1,0 +1,14 @@
+# grojo01/pypsa-eur#12, minimal reproduction on upstream PyPSA-Eur: the test
+# config config/test/config.electricity.yaml (BE, 5 clusters, 1 week at 24 h,
+# HiGHS) with rolling-horizon re-dispatch. Use with that file:
+#   --configfile config/test/config.electricity.yaml ../hydro-pumping-value/configs/rolling-horizon/week.yaml
+run:
+  name: rh-week
+
+solving:
+  operations:
+    rolling_horizon: true
+    horizon: 2  # snapshots, i.e. 2 days at 24 h; 4 slices
+  solver_options:
+    highs-default:
+      threads: 4  # = --cpus-per-task of job 850934

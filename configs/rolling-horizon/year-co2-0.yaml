@@ -1,0 +1,32 @@
+# grojo01/pypsa-eur#12 on upstream PyPSA-Eur: the test config
+# config/test/config.electricity.yaml over the full year 2013 (365 snapshots
+# at 24 h) with the default cutout, then rolling-horizon re-dispatch. Use with
+# that file:
+#   --configfile config/test/config.electricity.yaml <this file>
+run:
+  name: rh-year-co2-0
+
+snapshots:
+  start: "2013-01-01"
+  end: "2014-01-01"
+
+atlite:
+  default_cutout: europe-2013-sarah3-era5  # PyPSA-Eur default; the test cutout only covers 1-8 March
+
+lines:
+  dynamic_line_rating:
+    activate: false  # on in the test config; over a full year `build_line_rating` took more than 80 min, and line ratings do not touch the storage handling
+
+co2_budget:
+  relative: false
+  upper: 0.0  # no emissions: storage has to cover every scarce hour, an empty start shows as infeasible
+
+solving:
+  check_objective:
+    enable: false  # the expected value belongs to the 1-week test
+  operations:
+    rolling_horizon: true
+    horizon: 30  # snapshots, i.e. 30 days at 24 h; 13 slices
+  solver_options:
+    highs-default:
+      threads: 16  # = --cpus-per-task in jobs/rolling_horizon_test.sh
