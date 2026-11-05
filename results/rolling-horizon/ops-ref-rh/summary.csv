@@ -1,0 +1,14 @@
+,value
+co2_limit_t,0.0
+co2_overnight_t,0.0
+co2_sum_chained-pf_t,0.0
+co2_sum_isolated-empty_t,0.0
+co2_sum_isolated-pf_t,0.0
+co2_sum_replica_t,0.0
+co2_sum_shed-empty_t,0.0
+co2_sum_shed-pf_t,0.0
+co2_sum_workflow_t,0.0
+co2_sum_year-empty_t,
+co2_sum_year-shed_t,0.0
+workflow_n_objective,18343215.20107027
+failed_slices_workflow,4.0
