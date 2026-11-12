@@ -57,8 +57,9 @@ grojo01/hydro-pumping-value.
   time). SLURM enforces 4 h (`MaxTime`; past jobs were killed at 4:00); the
   2 h on the cluster website is not enforced. Other partitions (normal, GPU,
   dev) only on request via a chair.
-- Job header: only `--job-name`, `--partition=edu`, `--cpus-per-task`,
-  `--mem`, `--time`, `--output=%x_%j.out`, `--error=%x_%j.err`; no mail, no
+- Job header: only `--job-name`, `--partition=edu`,
+  `--account=posix_stud` (required, submission fails without it),
+  `--cpus-per-task`, `--mem`, `--time`, `--output=%x_%j.out`, `--error=%x_%j.err`; no mail, no
   options that repeat defaults. Template: `jobs/template.sh`.
 - Sizing: request what the run needs; a shorter `--time` starts earlier via
   backfill. Check `sacct -o MaxRSS,Elapsed` of past runs first. Reference: an

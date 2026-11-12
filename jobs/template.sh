@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=<name>
 #SBATCH --partition=edu
+#SBATCH --account=posix_stud
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
