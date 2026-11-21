@@ -12,7 +12,7 @@
 # c5d88296, the submodule), without `hydro_pumping` (StorageUnit hydro) and
 # with it (store-link hydro). Gurobi threads 16 as in
 # configs/verification/base.yaml.
-cd /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur
+cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
 for run in ops-ref-rh ops-x5000-rh; do
-    pixi run python ../../jobs/rolling_horizon_diagnosis.py $run
+    pixi run python ../jobs/rolling_horizon_diagnosis.py $run
 done

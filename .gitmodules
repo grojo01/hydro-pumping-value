@@ -1,4 +1,4 @@
-[submodule "workflows/pypsa-eur"]
-	path = workflows/pypsa-eur
+[submodule "pypsa-eur"]
+	path = pypsa-eur
 	url = https://github.com/grojo01/pypsa-eur
 	branch = hydro-pumping

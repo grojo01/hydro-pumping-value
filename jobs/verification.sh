@@ -10,8 +10,8 @@
 # Verification #1, overnight 2050: core checks (9 runs), then the re-dispatch
 # smoke tests (4 runs). Both use the preprocessed Alps network in the shared
 # resources; configs in configs/verification/.
-cd /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur
-CFG=../../configs/verification
+cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
+CFG=../configs/verification
 pixi run snakemake solve_networks \
     --configfile $CFG/base.yaml $CFG/core.yaml \
     --cores $SLURM_CPUS_PER_TASK \

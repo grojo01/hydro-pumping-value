@@ -17,10 +17,10 @@
 #    submodule (3 runs). Snakemake there sees the rules under another path
 #    as changed code, so only mtime triggers a rerun, and only compose and
 #    solve rules may run.
-PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur/pixi.toml"
+PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/pypsa-eur/pixi.toml"
 CFG=/workdir/bt713593/hydro-pumping-value/configs
 
-cd /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur
+cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
 $PIXI snakemake solve_networks \
     --configfile $CFG/verification/base.yaml $CFG/lower-reservoir/new.yaml \
     --cores $SLURM_CPUS_PER_TASK --latency-wait 60 --rerun-incomplete --keep-going

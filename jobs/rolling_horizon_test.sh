@@ -16,7 +16,7 @@
 # Overnight solve and rolling-horizon operation-solve, then the diagnostic
 # slice solves.
 cd /workdir/bt713593/pypsa-eur-rolling-horizon
-PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur/pixi.toml"
+PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/pypsa-eur/pixi.toml"
 CFG=/workdir/bt713593/hydro-pumping-value/configs/rolling-horizon
 for run in year-co2-0 year-co2-cap; do
     $PIXI snakemake solve_operations_networks \
