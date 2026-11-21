@@ -1,0 +1,8 @@
+# Old topology (pumping without lower reservoir) for the comparison in
+# grojo01/pypsa-eur#18, solved at grojo01/pypsa-eur 253d2bf0 in a
+# worktree outside the submodule, hence the absolute path. Use with
+# ../verification/base.yaml.
+run:
+  name: [lr-old-off, lr-old-x0, lr-old-x10000]
+  scenarios:
+    file: /workdir/bt713593/hydro-pumping-value/configs/lower-reservoir/old_scenarios.yaml
