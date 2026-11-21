@@ -1,0 +1,8 @@
+# Verification of the lower reservoir (grojo01/pypsa-eur#18) on the Alps
+# setup of #1: fork branch hydro-pumping-with-lower-reservoir. Use with
+# ../verification/base.yaml. The old topology for the comparison is
+# solved with old.yaml.
+run:
+  name: [lr-off, lr-x0-s1, lr-x10000-s1, lr-x10000-s0.1, lr-x10000-s0.03, lr-x10000-s0.01, lr-x10000-s0.003]
+  scenarios:
+    file: ../../configs/lower-reservoir/new_scenarios.yaml  # relative to workflows/pypsa-eur
