@@ -14,7 +14,7 @@
 # 2. The fix on top of the fork (local branch rh-alps-test): the
 #    operation-solves of the verification of #1 on their solved networks
 #    (Gurobi, 16 threads); only `solve_operations_network` runs.
-PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur/pixi.toml"
+PIXI="pixi run --manifest-path /workdir/bt713593/hydro-pumping-value/pypsa-eur/pixi.toml"
 CFG=/workdir/bt713593/hydro-pumping-value/configs
 
 cd /workdir/bt713593/pypsa-eur-rolling-horizon

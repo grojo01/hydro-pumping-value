@@ -11,9 +11,9 @@
 # Template: copy to jobs/<experiment>.sh, set the job name, size the
 # resources from `sacct` of comparable runs and set solver threads in the
 # run config to --cpus-per-task.
-cd /workdir/bt713593/hydro-pumping-value/workflows/pypsa-eur
+cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
 pixi run snakemake solve_networks \
-    --configfile ../../configs/<experiment>/<config>.yaml \
+    --configfile ../configs/<experiment>/<config>.yaml \
     --cores $SLURM_CPUS_PER_TASK \
     --latency-wait 60 \
     --rerun-incomplete \

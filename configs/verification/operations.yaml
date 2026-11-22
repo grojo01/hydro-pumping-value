@@ -4,4 +4,4 @@
 run:
   name: [ops-x5000, ops-x5000-rh, ops-ref-rh, ops-x0-rh]
   scenarios:
-    file: ../../configs/verification/operations_scenarios.yaml  # relative to workflows/pypsa-eur
+    file: ../configs/verification/operations_scenarios.yaml  # relative to pypsa-eur

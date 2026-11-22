@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Study repo for pumping at existing reservoir hydro (carrier `hydro`) with
-PyPSA-Eur. Model code: submodule `workflows/pypsa-eur` (fork
+PyPSA-Eur. Model code: submodule `pypsa-eur` (fork
 grojo01/pypsa-eur, branch `hydro-pumping`). Feature changes happen in the
 fork (issues and PRs there), not here. Study tasks are issues in
 grojo01/hydro-pumping-value.
@@ -38,8 +38,8 @@ grojo01/hydro-pumping-value.
 ## Layout
 - Run configs in `configs/<experiment>/`, job scripts in `jobs/`, notebooks
   in `notebooks/`, exported tables and figures in `results/<experiment>/`.
-- Snakemake runs in `workflows/pypsa-eur`; config paths there are
-  `../../configs/...`, including `run: scenarios: file:`.
+- Snakemake runs in `pypsa-eur`; config paths there are
+  `../configs/...`, including `run: scenarios: file:`.
 - The submodule pins the model version. Update it only on purpose, commit the
   new pointer and say which fork commit a result was computed with.
 - Notebooks are committed with outputs; network files (`*.nc`) never.

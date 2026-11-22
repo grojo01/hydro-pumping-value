@@ -5,4 +5,4 @@
 run:
   name: [lr-off, lr-x0-s1, lr-x10000-s1, lr-x10000-s0.1, lr-x10000-s0.03, lr-x10000-s0.01, lr-x10000-s0.003]
   scenarios:
-    file: ../../configs/lower-reservoir/new_scenarios.yaml  # relative to workflows/pypsa-eur
+    file: ../configs/lower-reservoir/new_scenarios.yaml  # relative to pypsa-eur
