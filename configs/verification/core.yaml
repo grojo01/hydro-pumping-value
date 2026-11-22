@@ -1,6 +1,0 @@
-# Core checks of #1: equivalence, energy balance, LP, value curve,
-# endogenous capacity. Use with base.yaml.
-run:
-  name: [hp-ref, hp-x0, hp-x2000, hp-x5000, hp-x10000, hp-endo-5k, hp-endo-20k, hp-ref-noise, hp-x0-noise]
-  scenarios:
-    file: ../configs/verification/core_scenarios.yaml  # relative to pypsa-eur

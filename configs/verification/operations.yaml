@@ -1,7 +1,0 @@
-# Smoke test of #1: re-dispatch with fixed capacities in
-# `solve_operations_network` (grojo01/pypsa-eur#8), without and with
-# rolling horizon. Use with base.yaml.
-run:
-  name: [ops-x5000, ops-x5000-rh, ops-ref-rh, ops-x0-rh]
-  scenarios:
-    file: ../configs/verification/operations_scenarios.yaml  # relative to pypsa-eur
