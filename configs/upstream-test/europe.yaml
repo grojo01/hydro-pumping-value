@@ -1,0 +1,37 @@
+# Test of hydro_pumping on the updated upstream (#14): Europe-wide,
+# electricity only, upstream defaults (34 countries, weather year 2013,
+# 2050 costs, CO2 limit 0), 40 nodes (one per country and sub-network),
+# 3 h. Runs from europe_scenarios.yaml.
+
+run:
+  name: [ut-off, ut-x10000, ut-endo-50k]
+  scenarios:
+    enable: true
+    file: ../configs/upstream-test/europe_scenarios.yaml  # relative to pypsa-eur
+  shared_resources:
+    policy: base
+    exclude: [costs_, networks/composed_]  # as in configs/verification/base.yaml
+  disable_progressbar: true
+
+sector:
+  enabled: false
+
+clustering:
+  cluster_network:
+    n_clusters: 40
+  temporal:
+    averaging: 3h
+
+electricity:
+  transmission_limit: v1.0
+
+solving:
+  options:
+    noisy_costs: false      # the extra components of the feature would change the noise everywhere
+  solver:
+    name: gurobi
+    options: gurobi-default
+  solver_options:
+    gurobi-default:
+      threads: 16      # 3 solves in parallel = --cpus-per-task 48 in jobs/upstream_test.sh
+      crossover: -1    # basic solution for clean shadow prices
