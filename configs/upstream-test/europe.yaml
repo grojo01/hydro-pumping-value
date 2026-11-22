@@ -34,4 +34,5 @@ solving:
   solver_options:
     gurobi-default:
       threads: 16      # 3 solves in parallel = --cpus-per-task 48 in jobs/upstream_test.sh
-      crossover: -1    # basic solution for clean shadow prices
+      # crossover stays at the upstream 0: with -1 the barrier of ut-off
+      # finished in 4.5 min and crossover had not ended after 2.7 h
