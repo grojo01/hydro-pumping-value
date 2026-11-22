@@ -12,7 +12,7 @@
 # resources from `sacct` of comparable runs and set solver threads in the
 # run config to --cpus-per-task.
 cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
-pixi run snakemake solve_networks \
+pixi run --frozen snakemake solve_networks \
     --configfile ../configs/<experiment>/<config>.yaml \
     --cores $SLURM_CPUS_PER_TASK \
     --latency-wait 60 \
