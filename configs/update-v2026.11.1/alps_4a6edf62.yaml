@@ -1,0 +1,9 @@
+# Reference for alps.yaml on fork commit 4a6edf62, the pin before the
+# update to v2026.11.1, solved in the worktree
+# /workdir/bt713593/pypsa-eur-4a6edf62. Use with alps.yaml; only the run
+# names and the scenario file differ.
+
+run:
+  name: [pre-off, pre-x0-s1, pre-x10000-s0.1]
+  scenarios:
+    file: ../hydro-pumping-value/configs/update-v2026.11.1/alps_4a6edf62_scenarios.yaml  # relative to the worktree
