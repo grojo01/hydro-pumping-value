@@ -14,14 +14,18 @@ grojo01/hydro-pumping-value.
 ## GitHub
 - Before any `gh` command that writes, check that it targets
   grojo01/hydro-pumping-value (or grojo01/pypsa-eur for feature issues). Never write
-  to PyPSA/pypsa-eur.
+  to PyPSA/pypsa-eur; I write upstream posts myself.
+- In the own repos Claude posts without my review, and names every post
+  (issue, comment, PR, with link) in the session right after posting.
+- Posts are precise and easy to scan. Before posting, run the prose through
+  the `humanizer` skill (embedded mode); headings, tables, numbers, code,
+  links and the bug-issue structure stay as they are.
 - Issues, comments and PRs on GitHub only carry what matters for the
   development: findings on code, data, configs and results. Problems of
   the local environment (solver licences, cluster, accounts, credentials)
   are clarified with me in the session and never posted.
 - AI content is marked, following PyPSA-Eur `doc/contributing.md` (AI-based
-  Contributions): issue and PR descriptions stay short and human, and I
-  review them before posting; longer generated parts (tables, derivations,
+  Contributions): issue and PR descriptions stay short and human; longer generated parts (tables, derivations,
   logs) go into a collapsed
   `<details><summary>AI-generated details (<model>)</summary>` block, never mixed
   with the human text. Comments posted by Claude end with a footer naming
@@ -47,19 +51,13 @@ grojo01/hydro-pumping-value.
 ## Cluster (SLURM)
 - Login node: editing, git, `gh`, `snakemake -n`, notebooks, small solves
   (synthetic networks that finish within minutes).
-- Workflow runs go through `sbatch`, partition `edu` (account
-  `posix_stud`). Solver threads in the run config must match
-  `--cpus-per-task`. Show me the job script and submit only after I agree.
+- Workflow runs go through `sbatch`, partition `normal` (account
+  `vivaorg_18040237`, time limit 24 h, large nodes). Solver threads in the
+  run config must match `--cpus-per-task`.
   Follow with `squeue`/`sacct`, read `jobs/<job>_<id>.out/.err` and the
   Snakemake logs.
-- `edu` nodes: `s75e01` (typE: 128 cores, 384 GB, 2x L40s, shared) and
-  `s74g01` (typG: 256 cores, 768 GB, powered down when idle, needs boot
-  time). SLURM enforces 4 h (`MaxTime`; past jobs were killed at 4:00); the
-  2 h on the cluster website is not enforced. Other partitions (normal, GPU,
-  dev) only on request via a chair.
-- Job header: only `--job-name`, `--partition=edu`,
-  `--account=posix_stud` (required, submission fails without it),
-  `--cpus-per-task`, `--mem`, `--time`, `--output=%x_%j.out`, `--error=%x_%j.err`; no mail, no
+- Job header: only `--job-name`, `--partition=normal`,
+  `--account=vivaorg_18040237`, `--cpus-per-task`, `--mem`, `--time`, `--output=%x_%j.out`, `--error=%x_%j.err`; no mail, no
   options that repeat defaults. Template: `jobs/template.sh`.
 - Sizing: request what the run needs; a shorter `--time` starts earlier via
   backfill. Check `sacct -o MaxRSS,Elapsed` of past runs first. Reference: an
