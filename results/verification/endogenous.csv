@@ -1,0 +1,7 @@
+,hp-endo
+capital_cost,20000
+X_star_MW,1417.5
+cost_EUR,6074174581.017535
+min_curve_plus_capex_EUR,6106157114.061479
+not_more_expensive,True
+fits_shadow_prices,True

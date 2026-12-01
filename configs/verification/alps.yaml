@@ -1,0 +1,47 @@
+# Verification of all `hydro_pumping` keys on the study version (#16):
+# Alps setup of #1 (scope from #3), pumping in CH and AT, CZ as control
+# with its reservoir as StorageUnit. Everything not set here is the
+# PyPSA-Eur default (overnight, 2050 costs, weather year 2013, CO2 limit 0
+# in 2050). Results go to results/verification/<run>/, apart from the
+# results/hp-* of #1.
+
+run:
+  prefix: verification
+  name: [hp-ref, hp-x0, hp-x5000, hp-x15000, hp-endo, hp-x5000-ch, hp-x5000-lr01]
+  scenarios:
+    enable: true
+    file: ../configs/verification/alps_scenarios.yaml  # relative to pypsa-eur
+  shared_resources:
+    policy: base
+    exclude: [costs_, networks/composed_]  # costs_: compose reads costs_<year>_processed.csv from the shared folder, process_cost_data writes it per run; networks/composed_: perfect foresight reads the previous composed network from the shared folder
+  disable_progressbar: true
+
+countries: [AT, CH, CZ]
+
+sector:
+  enabled: false
+
+clustering:
+  focus_weights:        # more nodes where the reservoirs are: several reservoir nodes per pumping country
+    AT: 0.4
+    CH: 0.4
+  cluster_network:
+    n_clusters: 12
+  temporal:
+    averaging: 3h
+
+electricity:
+  transmission_limit: v1.0
+  renewable_carriers: [solar, solar-hsat, onwind, hydro]  # no offwind: AT, CH and CZ have no coast (PyPSA/pypsa-eur#383)
+
+solving:
+  options:
+    noisy_costs: false      # noise is drawn per component in order; the extra components of the feature would change it everywhere
+    rolling_horizon: false  # perfect foresight: value curve and shadow prices are statements about one LP
+  solver:
+    name: gurobi
+    options: gurobi-default
+  solver_options:
+    gurobi-default:
+      threads: 16      # = --cpus-per-task in jobs/verification.sh
+      crossover: -1    # basic solution for clean shadow prices
