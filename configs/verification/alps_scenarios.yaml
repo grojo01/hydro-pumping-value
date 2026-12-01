@@ -1,0 +1,28 @@
+# hp-ref: feature disabled, upstream StorageUnit. hp-x*: pumping in AT and
+# CH with fixed total capacity in MW (turbines in AT and CH sum to about
+# 15.9 GW). hp-endo: endogenous capacity at a test cost in EUR/MW/a (not a
+# cost assumption). hp-x5000-ch: country filter, pumping in CH only.
+# hp-x5000-lr01: lower reservoir 10 % of the upper one. All other runs use
+# the default `lower_reservoir_share: 1`.
+
+hp-ref:
+  hydro_pumping:
+    enable: false
+
+hp-x0:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 0}
+
+hp-x5000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000}
+
+hp-x15000:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 15000}
+
+hp-endo:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: null, capital_cost: 20000}
+
+hp-x5000-ch:
+  hydro_pumping: {enable: true, countries: [CH], total_capacity: 5000}
+
+hp-x5000-lr01:
+  hydro_pumping: {enable: true, countries: [AT, CH], total_capacity: 5000, lower_reservoir_share: 0.1}

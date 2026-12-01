@@ -1,0 +1,6 @@
+,result
+countries: [],"ValidationError: hydro_pumping Value error, hydro_pumping: `countries` must not be empty if `enable` is true. [type=value_error, input_value={'enable': True, 'countri...r_reservoir_share': 1.0}, input_type=dict]"
+capital_cost with total_capacity,"ValidationError: hydro_pumping Value error, hydro_pumping: `capital_cost` must be 0 if `total_capacity` is set; a fixed capacity is not priced. [type=value_error, input_value={'enable': True, 'countri...r_reservoir_share': 1.0}, input_type=dict]"
+lower_reservoir_share: 0,"ValidationError: hydro_pumping.lower_reservoir_share Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]"
+lower_reservoir_share: 1.5,"ValidationError: hydro_pumping.lower_reservoir_share Input should be less than or equal to 1 [type=less_than_equal, input_value=1.5, input_type=float]"
+valid (control),accepted
