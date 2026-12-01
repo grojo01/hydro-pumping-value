@@ -71,7 +71,7 @@ grojo01/hydro-pumping-value.
   `%A_%a` in the output names for independent scenarios.
 - Downloads: compute nodes have internet. Verify large files against the
   server (size and, for data.pypsa.org, the multipart ETag; the cutout uses
-  500 MiB parts) before use; a
+  512 MiB parts) before use; a
   resumed download once left a corrupt cutout with the right size.
 - Ask before downloading large datasets.
 
