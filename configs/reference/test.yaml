@@ -1,0 +1,7 @@
+# Test runs of the reference setup (#18): runtime, peak memory, renewable
+# share of the expansion at three CO2 prices, and the value per pump from
+# the shadow prices of the pump dispatch. Use with base.yaml.
+run:
+  name: [rt-co2-80, rt-co2-130, rt-co2-200, rt-co2-130-x20000]
+  scenarios:
+    file: ../configs/reference/test_scenarios.yaml  # relative to pypsa-eur

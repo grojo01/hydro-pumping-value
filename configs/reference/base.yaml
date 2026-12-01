@@ -1,0 +1,66 @@
+# Reference setup of the study runs (#18), proposal under test. Electricity
+# only, overnight expansion for 2030 (technology data 2030), one node per
+# country and synchronous sub-network (40 nodes), 3 h, weather year 2019
+# (#17). Run names and scenario settings come from the experiment configs.
+
+run:
+  scenarios:
+    enable: true
+  shared_resources:
+    policy: base  # weather-dependent resources (renewable profiles, inflow) are shared too, so one weather year per resources folder
+    exclude: [costs_, networks/composed_]  # costs_: compose reads costs_<year>_processed.csv from the shared folder, process_cost_data writes it per run
+  disable_progressbar: true
+
+foresight: overnight
+planning_horizons: [2030]
+
+snapshots:
+  start: "2019-01-01 00:00"
+  end: "2019-12-31 23:00"
+
+atlite:
+  default_cutout: europe-2019-sarah3-era5
+
+sector:
+  enabled: false
+
+co2_budget:
+  upper: null  # CO2 price instead of a limit; a limit makes other weather years infeasible or distorted (#19)
+
+costs:
+  emission_prices:
+    enable: true
+    co2: 130  # EUR/t, set per scenario in the test
+
+clustering:
+  cluster_network:
+    n_clusters: 40  # minimum: one node per country and synchronous sub-network (#14)
+  temporal:
+    averaging: 3h
+
+electricity:
+  transmission_limit: v1.0  # current grid plus `transmission_projects`, no line expansion
+
+hydro_pumping:
+  enable: true
+  countries: [AL, AT, BA, BE, BG, CH, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, ME, MK, NL, "NO", PL, PT, RO, RS, SE, SI, SK, XK]  # all model countries; those without `hydro` are skipped
+  total_capacity: 0
+  lower_reservoir_share: 1.0
+
+solving:
+  options:
+    noisy_costs: false  # the extra components of the feature would change the noise everywhere
+    load_shedding:
+      enable: true
+      all_carriers: false  # true would also add shedding on the reservoir buses, i.e. water at the value of lost load
+      carriers:
+        AC: 3000  # EUR/MWh
+    assign_all_duals: true  # keeps the shadow prices of the pump dispatch (`links_t.mu_upper`) for the value per pump
+  solver:
+    name: gurobi
+    options: gurobi-default
+  solver_options:
+    gurobi-default:
+      threads: 16      # = --cpus-per-task in jobs/reference_test.sh
+      BarConvTol: 1.0e-06  # upstream 1e-5; tighter for savings and shadow prices
+      # crossover stays at the upstream 0: on the Europe network crossover did not end within 2.7 h (#14)
