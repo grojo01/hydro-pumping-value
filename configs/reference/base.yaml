@@ -1,4 +1,4 @@
-# Reference setup of the study runs (#18), proposal under test. Electricity
+# Reference setup of the study runs (decisions in #18). Electricity
 # only, overnight expansion for 2030 (technology data 2030), one node per
 # country and synchronous sub-network (40 nodes), 3 h, weather year 2019
 # (#17). Run names and scenario settings come from the experiment configs.
@@ -30,7 +30,7 @@ co2_budget:
 costs:
   emission_prices:
     enable: true
-    co2: 130  # EUR/t, set per scenario in the test
+    co2: 130  # EUR/t; 80 and 200 only for the CO2 sensitivity of the expansion fleet
 
 clustering:
   cluster_network:

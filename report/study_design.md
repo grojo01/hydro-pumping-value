@@ -33,7 +33,7 @@ Three fleets cover the range from today to a system with a high share of renewab
 
 | Fleet | Origin | Role |
 | --- | --- | --- |
-| Historical 2023 | Existing plants and wind and solar capacities of 2023, no expansion | Today's system, closest to observed operation |
+| Historical 2023 | Existing plants and wind and solar capacities of 2023, no expansion | Today's fleet under the 2030 prices of all runs |
 | 2030 expansion | Overnight capacity expansion for 2030 in the average weather year, without pumps | A fleet consistent with the model |
 | 2030 TYNDP | Capacities per country and technology from the TYNDP (National Trends 2030) | A fleet as planned by the system operators |
 
@@ -45,7 +45,7 @@ Within one Europe year the countries differ: 2022 is the driest candidate year i
 
 The capacities of the expansion fleets are copied into the network of each target year. All years use the same busmap, so component names match.
 
-The pumps work with the inflow. Before the Europe runs, the modelled hydro generation of the historical fleet is therefore compared with observed data for 2019–2023. A correction, if needed, applies to all runs.
+The pumps work with the inflow. Before the Europe runs, the modelled hydro generation of the historical fleet is therefore compared with observed data for 2019–2023. A correction, if needed, applies to all runs. The same runs, with historical load and year-specific fuel and CO2 prices, show the value of pumping in the weather and market that occurred, such as the gas crisis of 2022.
 
 The screening gives the value per country for each fleet and weather year, set against the electricity mix of the countries.
 
