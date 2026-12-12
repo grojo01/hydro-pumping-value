@@ -37,7 +37,7 @@ Three fleets cover the range from today to a system with a high share of renewab
 | 2030 expansion | Overnight capacity expansion for 2030 in the average weather year, without pumps | A fleet consistent with the model |
 | 2030 TYNDP | Capacities per country and technology from the TYNDP (National Trends 2030) | A fleet as planned by the system operators |
 
-The expansion fleet is cost-optimal within the model and depends on its assumptions. The TYNDP fleet comes from outside the model and is not optimal within it.
+The expansion fleet is cost-optimal within the model and depends on its assumptions. The TYNDP fleet comes from outside the model and is not optimal within it. Both 2030 fleets run with the electricity demand of 2030: the load of each weather year, scaled per country to TYNDP National Trends 2030. The historical fleet runs with the historical load.
 
 A fleet is built once and then operates in many years, so each fleet runs with fixed capacities in a dry, an average and a wet year. A year is classed by its inflow index: the EIA hydro generation of the year relative to the median 1994–2023, averaged over the countries and weighted by reservoir turbine capacity, which is the capacity that can be retrofitted. Candidate years have a prebuilt cutout and EIA hydro data (2008–2010, 2012, 2013, 2019–2023). The years for Europe are 2022 (dry), 2019 (average) and 2013 (wet).
 
