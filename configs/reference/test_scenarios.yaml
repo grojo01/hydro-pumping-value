@@ -1,0 +1,16 @@
+# rt-co2-*: expansion without pumps (`total_capacity: 0`) at a CO2 price in
+# EUR/t, test values. rt-co2-130-x20000: 20 000 MW of pumps, about 19 % of
+# the reservoir turbines (#17: 107 GW).
+
+rt-co2-80:
+  costs: {emission_prices: {co2: 80}}
+
+rt-co2-130:
+  costs: {emission_prices: {co2: 130}}
+
+rt-co2-200:
+  costs: {emission_prices: {co2: 200}}
+
+rt-co2-130-x20000:
+  costs: {emission_prices: {co2: 130}}
+  hydro_pumping: {total_capacity: 20000}
