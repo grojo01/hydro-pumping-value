@@ -8,6 +8,7 @@ The model code lives in the submodule `pypsa-eur`, a fork of [PyPSA-Eur](https:/
 
 - `configs/` run configs and scenario files, one folder per experiment
 - `jobs/` SLURM job scripts
+- `scripts/` scripts that work on the networks of the workflow, run from `pypsa-eur/`
 - `notebooks/` analysis notebooks
 - `results/` small result tables and figures exported by the notebooks (no network files)
 - `report/` report and notes
