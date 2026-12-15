@@ -21,13 +21,15 @@ Two run types measure different parts of the value:
 
 In the weather year of the expansion, B saves at least as much as A at every `total_capacity`, since it has more freedom. The difference is the part of the value that comes from investment.
 
+The expansion fleet is swept with type B runs in its expansion year. A pump capacity chosen from that sweep then runs with the whole fleet fixed, pumps included, in the other weather years.
+
 ## 1. Verification
 
 All keys of `hydro_pumping` are checked on the model version used for the study, on a small network on which every mechanism is active. The later stages rely on the feature doing what its config says.
 
 ## 2. Europe: where pumping has value
 
-The value of pumps depends on the fleet they operate in and on the weather, which drives demand, wind, solar and inflow. Europe is therefore screened along both dimensions with type A runs.
+The value of pumps depends on the fleet they operate in and on the weather, which drives demand, wind, solar and inflow. Europe is therefore screened along both dimensions with fixed capacities: type A runs for the historical and the TYNDP fleet, and the expansion fleet with its chosen pump capacity.
 
 Three fleets cover the range from today to a system with a high share of renewables:
 
@@ -43,7 +45,7 @@ A fleet is built once and then operates in many years, so each fleet runs with f
 
 Within one Europe year the countries differ: 2022 is the driest candidate year in Iberia and a wet year in Sweden. Results per country are therefore read against the country's own index. The historical fleet also runs in two alternative years, which shows how much the results depend on the choice of year.
 
-The capacities of the expansion fleets are copied into the network of each target year. All years use the same busmap, so component names match.
+The capacities of a fleet are written to a file and fixed in the network of each target year (`electricity: fixed_capacities`), so all weather-dependent data come from that year. Each weather year has its own preprocessing under its own `run: prefix`. At one node per country the busmap is the same in every year; at higher resolution the target years use the busmap of the fleet run.
 
 The pumps work with the inflow. Before the Europe runs, the modelled hydro generation of the historical fleet is therefore compared with observed data for 2019–2023. A correction, if needed, applies to all runs. The same runs, with historical load and year-specific fuel and CO2 prices, show the value of pumping in the weather and market that occurred, such as the gas crisis of 2022.
 
