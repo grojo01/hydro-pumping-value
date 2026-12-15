@@ -1,0 +1,6 @@
+# Expansion year 2019 (#17): expansion `exp` and the transfer of its
+# capacities onto the same year. Shared resources in
+# resources/carry-test-2019/.
+run:
+  prefix: carry-test-2019
+  name: [exp, x0, x5000]

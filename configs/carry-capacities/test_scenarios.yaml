@@ -1,0 +1,13 @@
+# exp: expansion without pumps, the fleet. x0, x5000: targets of the
+# transfer, solved by scripts/carry_capacities.py with the capacities of
+# `exp` fixed and pumps of `total_capacity` in MW (turbines in AT and CH
+# sum to about 15.9 GW, #3).
+
+exp:
+  hydro_pumping: {total_capacity: 0}
+
+x0:
+  hydro_pumping: {total_capacity: 0}
+
+x5000:
+  hydro_pumping: {total_capacity: 5000}
