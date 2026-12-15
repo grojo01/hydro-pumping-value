@@ -7,7 +7,7 @@ run:
   scenarios:
     enable: true
   shared_resources:
-    policy: base  # weather-dependent resources (renewable profiles, inflow) are shared too, so one weather year per resources folder
+    policy: base  # shared within `run: prefix`; weather-dependent resources (renewable profiles, inflow) are shared too, so one prefix per weather year (#19)
     exclude: [costs_, networks/composed_]  # costs_: compose reads costs_<year>_processed.csv from the shared folder, process_cost_data writes it per run
   disable_progressbar: true
 
