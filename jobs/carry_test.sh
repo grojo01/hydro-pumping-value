@@ -8,26 +8,28 @@
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
 
-# Test of the capacity carry-over (#19) on the Alps network: expansion in
-# 2019, its capacities fixed in 2019 and 2022 with 0 and 5000 MW of pumps.
-# Sized from the Alps verification (job 918139: 56:50 min, 19.6 GB peak,
-# 7 solves of 6-9 min).
+# Test of the capacity carry-over (#19) on the Alps network: expansions in
+# 2019 with 0 and 5000 MW of pumps, their fleets fixed through
+# `electricity: fixed_capacities` in 2019 and 2022, and the clustering of
+# 2022 without the busmap of 2019. Sized from the Alps verification (job
+# 918139: 56:50 min, 19.6 GB peak, 7 solves of 6-9 min).
 set -euo pipefail
 cd /workdir/bt713593/hydro-pumping-value/pypsa-eur
-C=../configs
-BASE="$C/reference/base.yaml $C/carry-capacities/test.yaml"
+C=../configs/carry-capacities
+BASE="../configs/reference/base.yaml $C/test.yaml"
 SMK="pixi run --frozen snakemake --cores $SLURM_CPUS_PER_TASK --latency-wait 60 --rerun-incomplete"
-FLEET=results/carry-test-2019/exp/networks/solved_2030.nc
+R=results/carry-test-2019
 
-$SMK compose_networks $FLEET --configfile $BASE $C/carry-capacities/test_2019.yaml
+$SMK $R/exp-x0/networks/solved_2030.nc $R/exp-x5000/networks/solved_2030.nc \
+    --configfile $BASE $C/test_2019.yaml
+for x in x0 x5000; do
+    pixi run --frozen python ../scripts/export_fleet.py \
+        $R/exp-$x/networks/solved_2030.nc ../results/carry-capacities/test_fleet_$x.csv
+done
 mkdir -p data/busmaps
 cp resources/carry-test-2019/busmap_cluster_network.csv data/busmaps/simplified_12_osm.csv
-$SMK compose_networks --configfile $BASE $C/carry-capacities/test_2022.yaml
 
-for year in 2019 2022; do
-    for run in x0 x5000; do
-        pixi run --frozen python ../scripts/carry_capacities.py \
-            --configfile $BASE $C/carry-capacities/test_$year.yaml \
-            --run $run --fleet $FLEET
-    done
-done
+$SMK solve_networks --configfile $BASE $C/test_2019.yaml
+$SMK solve_networks --configfile $BASE $C/test_2022.yaml
+$SMK resources/carry-test-2022-kmeans/busmap_cluster_network.csv \
+    --configfile $BASE $C/test_2022.yaml $C/test_2022_kmeans.yaml

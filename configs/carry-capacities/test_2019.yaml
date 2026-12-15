@@ -1,6 +1,6 @@
-# Expansion year 2019 (#17): expansion `exp` and the transfer of its
-# capacities onto the same year. Shared resources in
-# resources/carry-test-2019/.
+# Weather year 2019, the year of the expansion (#17): expansions without
+# and with pumps, and their fleets fixed in the same year. Shared
+# resources in resources/carry-test-2019/.
 run:
   prefix: carry-test-2019
-  name: [exp, x0, x5000]
+  name: [exp-x0, exp-x5000, fix-x0, fix-x5000]
