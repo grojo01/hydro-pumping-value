@@ -13,3 +13,6 @@ __pycache__/
 # Editors and OS
 .vscode/
 .DS_Store
+
+# Downloaded input data (scripts fetch and verify it)
+/data/
