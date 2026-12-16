@@ -5,7 +5,7 @@ Downloads the TYNDP 2026 demand profiles and methodology tables into
 `data/tyndp-2026/`, checks size and MD5, and writes
 
 - `results/load-2030/annual_totals.csv`: `country`, `demand_TWh`, the input of
-  `load: annual_totals` (grojo01/pypsa-eur#21);
+  `load: annual_totals_per_country` (grojo01/pypsa-eur#21);
 - `results/load-2030/tyndp2026_nodes.csv`: annual sums per TYNDP node and
   demand type, loss share and country.
 
