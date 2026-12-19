@@ -2,7 +2,7 @@
 
 How the study runs PyPSA-Eur and what the fork grojo01/pypsa-eur (submodule `pypsa-eur`, branch `hydro-pumping`) adds. The study design is in [`study_design.md`](study_design.md).
 
-Fork commit at the time of writing: `fa348cb9` (branch `fixed-capacities`, grojo01/pypsa-eur#26, not yet merged into `hydro-pumping`).
+Fork commit at the time of writing: `d20b60bd` (branch `hydro-pumping`).
 
 ## 1. PyPSA-Eur workflow
 
@@ -96,11 +96,11 @@ Where they enter the workflow:
 | A | Pumping at reservoir hydro, with lower reservoir | `hydro_pumping` | #1, #3, #4, #5, #8, #18 / #19 |
 | B | Validation of the `hydro_pumping` config | `hydro_pumping` | #3, #8 |
 | C | Load scaled to annual totals per country | `load: annual_totals_per_country` | #21 / #22 |
-| D | Capacities fixed from a CSV file | `electricity: fixed_capacities` | #25 / #26 (open) |
+| D | Capacities fixed from a CSV file | `electricity: fixed_capacities` | #25 / #26 |
 | E | Shared resources per run prefix | `run: prefix` | #23 / #24 |
 | F | Rolling-horizon operation-solve | `solving: operations: rolling_horizon` | #12 / #17 |
 
-A smaller fix lets country selections without coast build (`build_nuts3_shapes`, #9 / #10).
+Two smaller fixes: country selections without coast build (`build_nuts3_shapes`, #9 / #10), and a busmap written by `cluster_network` gives the same buses when read back with `clustering: mode: custom_busmap` (#27 / #28). Since #28 only clusters that mix AC and DC buses get the carrier in their name, so buses are named `AT0 1` instead of `AT0 1AC`.
 
 ### A. Pumping at existing reservoir hydro
 
@@ -121,7 +121,7 @@ Upstream models a reservoir plant as one `StorageUnit` per node: inflow in, turb
        spillage (curtailed inflow)
 ```
 
-In the countries of `hydro_pumping: countries` the fork replaces it in `compose_network` by stores and links. Units are those of the reservoir, the electricity value of the water.
+In the countries of `hydro_pumping: countries` the fork replaces it in `compose_network` by stores and links. Units are those of the reservoir, the electricity value of the water. Upstream sets the turbine efficiency `efficiency_dispatch` to 1, since the inflow is scaled to the EIA net generation (hydro-pumping-value#10). In the model `eta_T` is therefore 1, and the pump efficiency `eta_RT / eta_T` equals the PHS round-trip efficiency.
 
 ```
  Fork: store-link topology per reservoir node
