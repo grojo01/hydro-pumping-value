@@ -1,0 +1,8 @@
+# Use after test_2022.yaml: clustering of 2022 with its own load weights
+# instead of the busmap of 2019, only up to cluster_network, to see
+# whether the busmap changes with the weather year.
+run:
+  prefix: carry-test-2022-kmeans
+
+clustering:
+  mode: busmap

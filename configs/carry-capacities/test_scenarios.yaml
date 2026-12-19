@@ -1,0 +1,18 @@
+# exp-x*: expansions with `total_capacity` of pumps in MW (turbines in AT
+# and CH sum to about 15.9 GW, #3). fix-x*: their fleets, pumps included,
+# fixed through `electricity: fixed_capacities` with the file written by
+# scripts/export_fleet.py.
+
+exp-x0:
+  hydro_pumping: {total_capacity: 0}
+
+exp-x5000:
+  hydro_pumping: {total_capacity: 5000}
+
+fix-x0:
+  hydro_pumping: {total_capacity: 0}
+  electricity: {fixed_capacities: ../results/carry-capacities/test_fleet_x0.csv}  # relative to pypsa-eur
+
+fix-x5000:
+  hydro_pumping: {total_capacity: 5000}
+  electricity: {fixed_capacities: ../results/carry-capacities/test_fleet_x5000.csv}

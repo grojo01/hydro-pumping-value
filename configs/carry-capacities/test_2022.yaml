@@ -1,0 +1,17 @@
+# Weather year 2022 (dry Europe year, #17): the fleets of 2019 fixed, on
+# the busmap of the expansion. Before compose_network, copy
+# resources/carry-test-2019/busmap_cluster_network.csv to
+# data/busmaps/simplified_12_osm.csv.
+run:
+  prefix: carry-test-2022
+  name: [fix-x0, fix-x5000]
+
+snapshots:
+  start: "2022-01-01 00:00"
+  end: "2022-12-31 23:00"
+
+atlite:
+  default_cutout: europe-2022-sarah3-era5
+
+clustering:
+  mode: custom_busmap

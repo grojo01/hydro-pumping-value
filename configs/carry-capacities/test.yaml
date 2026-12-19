@@ -1,0 +1,18 @@
+# Test of the capacity carry-over (#19): the Alps network of the
+# verification (AT, CH and CZ at 12 nodes, #3) on the reference setup
+# (#18). Use with base.yaml and one of test_2019.yaml, test_2022.yaml.
+run:
+  scenarios:
+    file: ../configs/carry-capacities/test_scenarios.yaml  # relative to pypsa-eur
+
+countries: [AT, CH, CZ]
+
+clustering:
+  focus_weights:  # several reservoir nodes per pumping country
+    AT: 0.4
+    CH: 0.4
+  cluster_network:
+    n_clusters: 12
+
+electricity:
+  renewable_carriers: [solar, solar-hsat, onwind, hydro]  # no offwind: AT, CH and CZ have no coast (PyPSA/pypsa-eur#383)
